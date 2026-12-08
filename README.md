@@ -49,14 +49,11 @@
 
 ## Open source
 
-A selection of pull requests to upstream projects:
-
-| Project | Contribution |
-| :--- | :--- |
-| **Rockchip MPP** | [Release camera resources on initialization failure](https://github.com/rockchip-linux/mpp/pull/975) |
-| **Armbian** | [Accept `.dtso` sources in the overlay utility](https://github.com/armbian/build/pull/10963) |
-| **RKNN Model Zoo** | [Free preprocessing buffers on inference errors](https://github.com/airockchip/rknn_model_zoo/pull/455) |
-
-<p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Anovadusk+is%3Apublic+-user%3Anovadusk">More upstream contributions ↗</a>
-</p>
+| Project | Contribution | Evidence |
+| :--- | :--- | :--- |
+| **Linux IIO** | Propagate ADXL345 register errors and update the event period cache only after a successful write. | [Event state](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=b801674ff0b06834b3d55f5cb2a93e62865b5948) · [Period cache](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=c24a4cfbfadbbf3f46d76ee58debf6b040f78768) |
+| **Linux Media** | Keep IMX415 exposure stable when vertical blanking changes. | [linux-next commit](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=3db8e37b966b35e60db6b7ae215cbbce4ec70b43) |
+| **Linux Test Project** | Fix ARM32 time64 compatibility in the `_newselect` tests. | [LTP commit](https://github.com/linux-test-project/ltp/commit/e74f6d6f1c09e6be1aee0a09d347d818be3a36e8) |
+| **Rockchip MPP** | Release camera resources on initialization failure and fix ROI buffer handling. | [Camera cleanup](https://github.com/rockchip-linux/mpp/commit/20959ec3dabb313b8c33ca0b7b09c06ffd2a9caa) · [ROI fix](https://github.com/rockchip-linux/mpp/commit/dd1ce3d9e7e83c2a8c64d10a896b810e195335aa) |
+| **Armbian** | Guard the optional CEC adapter during DW-HDMI hotplug and support `.dtso` overlays. | [HDMI fix](https://github.com/armbian/linux-rockchip/pull/582) · [Overlay tooling](https://github.com/armbian/build/pull/10963) |
+| **watchdogd** | Add optional memory pressure monitoring with Linux PSI. | [Upstream commit](https://github.com/troglobit/watchdogd/commit/1136801c99c47d5ece2b34e40e2c80ca1a500d4d) |
