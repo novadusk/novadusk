@@ -1,26 +1,19 @@
-<p align="center">
-  <img src="./assets/profile-header.svg" width="100%" alt="novadusk — Embedded software and Linux systems. From firmware to kernel observability." />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+  <img alt="novadusk — Linux kernel, device drivers, system virtualization" src="./assets/header-light.svg" width="100%" />
+</picture>
 
-<p align="center">
-  <b>Linux Kernel · BSP · Device Drivers · System Virtualization</b><br />
-  C / C++ · Python · ARM64 · eBPF · QEMU / VirtIO-PCI
-</p>
+<br />
 
-## Open Source Contributions
+### Upstream
 
-Focused on Linux kernel device drivers, error propagation, and hardware register consistency.
+Patches applied to `linux-next` (`iio.git` and `media.git`).
 
-| Project | Contribution | Evidence |
-| :--- | :--- | :--- |
-| **Linux Kernel (IIO)** | Propagate ADXL345 `regmap` negative error codes cleanly and update event period cache only after successful register writes (534 UBSan checks). | [Event state](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=b801674ff0b06834b3d55f5cb2a93e62865b5948) · [Period cache](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=c24a4cfbfadbbf3f46d76ee58debf6b040f78768) |
-| **Linux Kernel (Media)** | Fix IMX415 exposure jump when dynamically updating vertical blanking (`VBLANK`). | [linux-next commit](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=3db8e37b966b35e60db6b7ae215cbbce4ec70b43) |
+- **drivers/iio/accel/adxl345**  
+  Propagate `regmap` negative error codes instead of folding them into boolean event states, and update the event period cache only after a successful register write.  
+  <sub>[`b801674ff0b0`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=b801674ff0b06834b3d55f5cb2a93e62865b5948) · [`c24a4cfbfadb`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=c24a4cfbfadbbf3f46d76ee58debf6b040f78768)</sub>
 
-## Technical Focus
-
-| Domain | Stack |
-| :--- | :--- |
-| **Kernel & Drivers** | Linux scheduling / memory / IRQ · Device Tree · `regmap` · IIO · V4L2 / DMA-BUF · DRM/FB · PCIe BAR/MSI/DMA · SocketCAN |
-| **Platform & Virtualization** | ARM64 boot & MMU/Cache · QEMU q35 / VirtIO-PCI · RK3576 / RK3588 (RGA / MPP / RKNN) · U-Boot · Buildroot · FreeRTOS |
-| **Observability & Diagnostics** | eBPF / libbpf CO-RE · tracepoint · cgroup v2 · PSI · perf / bpftrace · ASan / UBSan |
-| **Languages & Tooling** | C · C++ · Python · Shell · GCC / Clang · CMake · GDB · Git |
+- **drivers/media/i2c/imx415**  
+  Preserve exposure stability when vertical blanking (`VBLANK`) is updated dynamically.  
+  <sub>[`3db8e37b966b`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=3db8e37b966b35e60db6b7ae215cbbce4ec70b43)</sub>
