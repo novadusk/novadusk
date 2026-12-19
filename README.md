@@ -1,13 +1,6 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-  <img alt="novadusk — Linux kernel, device drivers, system virtualization" src="./assets/header-light.svg" width="100%" />
-</picture>
+I work on embedded Linux and system virtualization. My sensor driver fixes are in `linux-next`.
 
-<br />
+- **IIO / ADXL345** — [Separate read errors from event state](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=b801674ff0b06834b3d55f5cb2a93e62865b5948) · [Cache the event period only after a successful write](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=c24a4cfbfadbbf3f46d76ee58debf6b040f78768)
+- **Media / IMX415** — [Keep exposure steady when changing the frame rate](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=3db8e37b966b35e60db6b7ae215cbbce4ec70b43)
 
-### linux-next
-
-- [`b801674ff0b0`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=b801674ff0b06834b3d55f5cb2a93e62865b5948) `iio: accel: adxl345: separate event state from query errors`
-- [`c24a4cfbfadb`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=c24a4cfbfadbbf3f46d76ee58debf6b040f78768) `iio: accel: adxl345: update period cache after successful write`
-- [`3db8e37b966b`](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=3db8e37b966b35e60db6b7ae215cbbce4ec70b43) `media: i2c: imx415: Use target vblank to calculate vmax in s_ctrl`
+On Rockchip platforms, I’ve also contributed fixes for [HDMI hotplug](https://github.com/armbian/linux-rockchip/pull/582), [camera initialization](https://github.com/rockchip-linux/mpp/commit/20959ec3dabb313b8c33ca0b7b09c06ffd2a9caa) and [HEVC ROI buffer bounds](https://github.com/rockchip-linux/mpp/commit/dd1ce3d9e7e83c2a8c64d10a896b810e195335aa).
